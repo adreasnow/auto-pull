@@ -115,7 +115,7 @@ homebrew_casks:
       post:
         install: >
           system_command "/usr/bin/xattr",
-          args: ["-dr", "com.apple.quarantine", "#{staged_path}/Auto Pull.app"]
+          args: ["-dr", "com.apple.quarantine", "#{staged_path}/Auto Pull.app"],
           must_succeed: false
     uninstall:
       quit:
