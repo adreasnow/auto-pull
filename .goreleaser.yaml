@@ -113,8 +113,10 @@ homebrew_casks:
     # Strip the quarantine attribute so macOS does not block the unsigned app.
     hooks:
       post:
-        install: |
-          system_command "/usr/bin/xattr", args: ["-dr", "com.apple.quarantine", "#{staged_path}/Auto Pull.app"]
+        install: >
+          system_command "/usr/bin/xattr",
+          args: ["-dr", "com.apple.quarantine", "#{staged_path}/Auto Pull.app"]
+          must_succeed: false
     uninstall:
       quit:
         - "com.github.adreasnow.auto-pull"
